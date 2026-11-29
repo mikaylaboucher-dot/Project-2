@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dance Studio | Salsa Social</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <nav class="navbar md:navbar-expand bg-1 fg-2">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">Dance Studio</a>
+            <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer"
+                data-bs-target="#navbarNav" aria-controls="navbarNav"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            </button>
+            <dialog class="drawer drawer-end" tabindex="-1" id="navbarNav" aria-labelledby="navbarNavLabel">
+                <div class="drawer-header">
+                    <h5 class="drawer-title" id="navbarNavLabel">Menu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+                </div>
+                <div class="drawer-body">
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="detail.html">Salsa Social</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    </ul>
+                    <button type="button" class="btn-solid theme-primary" id="darkModeButton"
+                        aria-pressed="false">Dark Mode</button>
+                    <span class="ms-3">Saved: <span id="savedCount">0</span></span>
+                </div>
+            </dialog>
+        </div>
+    </nav>
+    <main class="container mt-5">
+        <section class="mb-5">
+            <h1>Salsa Social</h1>
+            <p class="lead">A fun evening of salsa dancing, music, beginner-friendly instruction and social dancing.</p>
+        </section>
+        <div class="row g-4">
+            <article class="md:col-8">
+                <img src="images/detail/salsa_social1.avif" class="w-100 rounded-5"
+                    alt="People dancing together at a Salsa Social">
+                <section class="mt-5">
+                    <h2>About the Salsa Social</h2>
+                    <p>Our Salsa Social is a welcoming night for dancers who want to learn, practice and enjoy salsa in a fun social setting.</p>
+                    <p>Beginners are welcome and no partner is required.</p>
+                </section>
+                <section class="mt-5">
+                    <h2>What to Expect</h2>
+                    <ul>
+                        <li>Beginner salsa lesson</li>
+                        <li>Partner rotation</li>
+                        <li>Open social dancing</li>
+                        <li>Music and social atmosphere</li>
+                        <li>No partner required</li>
+                    </ul>
+                </section>
+                <section class="mt-5">
+                    <h2>Salsa Social Gallery</h2>
+                    <div class="row g-4 detail-gallery">
+                        <div class="md:col-6">
+                            <img src="images/detail/salsa_social2.jpg" class="w-100 rounded-5"
+                                alt="Couples practicing salsa together">
+                        </div>
+                        <div class="md:col-6">
+                            <img src="images/detail/salsa_social3.jpg" class="w-100 rounded-5"
+                                alt="Salsa dancers enjoying a social dance event">
+                        </div>
+                    </div>
+                </section>
+                <section class="mt-5">
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="accordion">
+                        <details class="accordion-item">
+                            <summary class="accordion-header">Do I need salsa experience?</summary>
+                            <div class="accordion-body">
+                                <p>No. Beginners are welcome and the evening starts with an instructor-led lesson.</p>
+                            </div>
+                        </details>
+                        <details class="accordion-item">
+                            <summary class="accordion-header">Do I need to bring a partner?</summary>
+                            <div class="accordion-body">
+                                <p>No. You can come by yourself and partners can rotate during the lesson.</p>
+                            </div>
+                        </details>
+                        <details class="accordion-item">
+                            <summary class="accordion-header">What should I wear?</summary>
+                            <div class="accordion-body">
+                                <p>Wear comfortable clothing and shoes that you can easily dance in.</p>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+                <section class="mt-5">
+                    <h2>Key Highlights</h2>
+                    <ul>
+                        <li>Beginner friendly</li>
+                        <li>Instructor-led lesson</li>
+                        <li>Open social dancing</li>
+                        <li>Music and dancing</li>
+                        <li>Meet other dancers</li>
+                    </ul>
+                    <div id="moreDetails" hidden>
+                        <p>The Salsa Social combines learning and social dancing in one relaxed evening.</p>
+                    </div>
+                    <button type="button" class="btn-solid theme-primary mt-3"
+                        id="readMoreButton" aria-expanded="false">Read More</button>
+                </section>
+                <section class="mt-5">
+                    <button type="button" class="btn-solid theme-primary"
+                        data-bs-toggle="dialog" data-bs-target="#salsaDialog">Register Interest</button>
+                    <dialog class="dialog" id="salsaDialog">
+                        <div class="dialog-header">
+                            <h3 class="dialog-title">Salsa Social</h3>
+                            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+                        </div>
+                        <div class="dialog-body">
+                            <p>Interested in joining the Salsa Social? Visit our Contact page and send us a message.</p>
+                        </div>
+                        <div class="dialog-footer">
+                            <a href="contact.html" class="btn-solid theme-primary">Contact Us</a>
+                            <button type="button" class="btn-subtle theme-primary" data-bs-dismiss="dialog">Close</button>
+                        </div>
+                    </dialog>
+                </section>
+            </article>
+            <aside class="md:col-4">
+                <div class="bg-1 p-4 rounded-5">
+                    <h2>Event Details</h2>
+                    <p><strong>Date:</strong> Friday, December 11</p>
+                    <p><strong>Time:</strong> 7:00 PM - 10:00 PM</p>
+                    <p><strong>Location:</strong> Main Dance Studio</p>
+                    <p><strong>Price:</strong> $20</p>
+                    <p><strong>Skill Level:</strong> All Levels</p>
+                    <p><strong>Dress Code:</strong> Comfortable / Dance Ready</p>
+                </div>
+                <div class="event-stats mt-4">
+                    <div><h3>Duration</h3><p>3 Hours</p></div>
+                    <div><h3>Price</h3><p>$20</p></div>
+                    <div><h3>Level</h3><p>All Levels</p></div>
+                    <div><h3>Partner</h3><p>Not Required</p></div>
+                </div>
+            </aside>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <div class="site-footer-row">
+            <p>Dance Studio © 2026</p>
+            <p>Dance • Learn • Perform</p>
+        </div>
+    </footer>
+</body>
+</html>
