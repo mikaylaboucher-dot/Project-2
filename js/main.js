@@ -1,45 +1,47 @@
 // Read More Toggle
 // Hidden Attribute found here: https://stackoverflow.com/questions/49836397/how-do-you-add-remove-hidden-in-p-hidden-with-javascript
-// Hidden Attribute is needed because "hidden"(which is a boolean attribute) used in detail.html so we need to toggle that instead of "d-none".
+// Hidden Attribute is needed because "hidden"(which is a boolean attribute) is used in detail.html so we need to toggle that instead of "d-none".
 // Resolving TypeErrors; Source: https://tutorialreference.com/javascript/examples/faq/javascript-error-typeerror-addeventlistener-is-not-a-function
-// Note: The button toggle event listener has to be added before other event listeners or else a TypeError will occur and stop the program because the button is not in the DOM yet.
 
-const readMoreInfo = document.querySelector("#moreDetails");
-const readMoreButton = document.querySelector("#readMoreButton");
+// Read More Toggle Button
+const readMoreInfo = document.querySelector("#moreDetails");       
+const readMoreButton = document.querySelector("#readMoreButton");   
 
 // if readMoreInfo and readMoreButton added to separate the event listener from other event listeners and avoid type errors
 if (readMoreInfo && readMoreButton) {
-    readMoreButton.addEventListener("click", () => {
-        let readMoreHidden = readMoreInfo.hidden;
+    readMoreButton.addEventListener("click", () => {    
+        let readMoreHidden = readMoreInfo.hidden;       
 
-        if (readMoreHidden) {
-            readMoreInfo.hidden = false;
-            readMoreButton.textContent = "Read Less";
+        if (readMoreHidden) {                           
+            readMoreInfo.hidden = false;                
+            readMoreButton.textContent = "Read Less";   
         } else {
-            readMoreInfo.hidden = true;
-            readMoreButton.textContent = "Read More";
+            readMoreInfo.hidden = true;                
+            readMoreButton.textContent = "Read More";   
         }
     });
 }
 
 // Dark Mode Toggle
 
-const darkModeButton = document.querySelector('#darkModeButton');
+// Dark mode does not need an if statement as a safeguard because it is present in all three pages
 
-darkModeButton.addEventListener('click', () => {
-    const root = document.documentElement;
-    const goDark = root.getAttribute("data-bs-theme") !== "dark";
-    root.setAttribute("data-bs-theme", goDark ? "dark" : "light");
-    darkModeButton.textContent = goDark ? "Light Mode" : "Dark Mode";
-    darkModeButton.setAttribute("aria-pressed", goDark);
+const darkModeButton = document.querySelector('#darkModeButton');   
+
+darkModeButton.addEventListener('click', () => {                    
+    const root = document.documentElement;                          
+    const goDark = root.getAttribute("data-bs-theme") !== "dark";   
+    root.setAttribute("data-bs-theme", goDark ? "dark" : "light");  
+    darkModeButton.textContent = goDark ? "Light Mode" : "Dark Mode";  
+    darkModeButton.setAttribute("aria-pressed", goDark);            
 
 });
 
 // Populate Cards
 
-function populateCards(t) {
+function populateCards(t) {         
     return `
-    <div class="col-12 md:col-6 lg:col-4">
+    <div class="col-12 md:col-6 lg:col-4">              
         <div class="card h-100">
             <div class="card-body d-flex flex-column">
                 <h3 class="card-title">${t.title}</h3>
@@ -55,47 +57,51 @@ function populateCards(t) {
 };
 
 
-const classList= document.querySelector("#classCards");
+const classList= document.querySelector("#classCards"); 
 
 // Filter
-let activeCategory = "All";
-let query = "";
+let activeCategory = "All";    
+let query = "";                 
 
-const count = document.querySelector("#resultCount");
-const filters = document.querySelector("#filterButtons");
+const count = document.querySelector("#resultCount");   
+const filters = document.querySelector("#filterButtons");   
 
 // typeof identifies the type of the variable; source: https://www.w3schools.com/js/js_typeof.asp
+// function to render cards into index.html
 function renderClasses(x){
-    if (!classList || typeof classes === "undefined") return; // if classList is null or classes is undefined, exit function
-    if(x.length === 0) {
+    if (!classList || typeof classes === "undefined") return;
+    if(x.length === 0) {    
         classList.innerHTML = "<p>No classes found.</p>";
     }else{
-        classList.innerHTML = x.map(populateCards).join("");
+        classList.innerHTML = x.map(populateCards).join(""); 
     }
-    if (count){
+    if (count){ 
         count.textContent = `Showing ${x.length} of ${classes.length} classes`;
     }
     
 };
 
+// Update Function for filters
 function update(){
-    if (typeof classes === "undefined") return; // if classes is undefined, exit function
-    const shown = classes.filter(t =>
+    if (typeof classes === "undefined") return; 
+    const shown = classes.filter(t =>           
     (activeCategory === "All" || t.category === activeCategory) &&
-    t.title.toLowerCase().includes(query)
+    t.title.toLowerCase().includes(query)       
     );
-    renderClasses(shown);
+    renderClasses(shown);                       
 };
 
+// Makes sure the page is populated with cards when the page loads, and not just when the user clicks a filter button or types in the search bar. The cards do not populate the page without this safeguard.
 if (classList && typeof classes !== "undefined") {
     update();
 };
 
-if (filters){
-    const filterButtons = filters.querySelectorAll("button");
-    filterButtons.forEach(button => {
-        button.addEventListener("click", () => {
-            activeCategory = button.dataset.category;
+// Filter Buttons -- makes sure the filter is applied when buttons are clicked
+if (filters){       
+    const filterButtons = filters.querySelectorAll("button");   
+    filterButtons.forEach(button => {           
+        button.addEventListener("click", () => {   
+            activeCategory = button.dataset.category;   
             filterButtons.forEach(b => {
                 const isActive = b === button;
                 b.classList.toggle("is-active", isActive);

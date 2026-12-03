@@ -99,3 +99,7 @@ label {
         align-items: flex-start;
     }
 }
+
+.ms-3{
+    color: black;
+}
