@@ -84,6 +84,7 @@ function renderClasses(x){
 // Update Function for filters
 function update(){
     if (typeof classes === "undefined") return; 
+    // Shown Cards
     const shown = classes.filter(t =>           
     (activeCategory === "All" || t.category === activeCategory) &&
     t.title.toLowerCase().includes(query)       
