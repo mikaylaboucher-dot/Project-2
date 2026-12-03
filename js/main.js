@@ -106,6 +106,18 @@ if (filters){
     });
 };
 
+// Search Bar
+const searchInput = document.querySelector("#searchClasses");
+
+// if searchInput added to separate the event listener from other event listeners and avoid type errors
+if (searchInput) {
+    searchInput.addEventListener("input", (event) => {
+    query = event.target.value.toLowerCase();
+    update();
+    });
+}
+
+
 // Save Counter
 
 const saved = [];
