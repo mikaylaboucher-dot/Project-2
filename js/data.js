@@ -8,5 +8,5 @@ const classes = [
     {id: 5, title: "Salsa", category: "Latin", description: "Learn lively Latin dance movements, footwork, turns, and partner techniques while developing rhythm.", image: "images/index/card5.webp", level: "Beginner", duration: "60 minutes"},
     {id: 6, title: "Tap", category: "Performance", description: "Discover rhythmic tap dancing through footwork, musical timing, and combinations that turn movement into percussion.", image: "images/index/card6.jpeg", level: "Intermediate", duration: "45 minutes"},
     {id: 7, title: "Musical Theater", category: "Performance", description:"Combine dance, storytelling, and stage presence through choreography inspired by musical theatre performances.", image: "images/index/card7.webp", level: "All Levels", duration: "90 minutes"},
-    {id: 8, title: "Heels", category: "Performance/Street", description: "Explore expressive choreography, balance, and movement techniques through performance-focused dance.", image: "images/index/card8.webp", level: "Intermediate", duration: "60 minutes"}
+    {id: 8, title: "Heels", category: "Street", description: "Explore expressive choreography, balance, and movement techniques through performance-focused dance.", image: "images/index/card8.webp", level: "Intermediate", duration: "60 minutes"}
 ];

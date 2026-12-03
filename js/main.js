@@ -54,13 +54,57 @@ function populateCards(t) {
     </div>`;
 };
 
+
 const classList= document.querySelector("#classCards");
 
-// if classList and typeof classes added to separate the event listener from other event listeners and avoid type errors
+// Filter
+let activeCategory = "All";
+let query = "";
+
+const count = document.querySelector("#resultCount");
+const filters = document.querySelector("#filterButtons");
+
 // typeof identifies the type of the variable; source: https://www.w3schools.com/js/js_typeof.asp
+function renderClasses(x){
+    if (!classList || typeof classes === "undefined") return; // if classList is null or classes is undefined, exit function
+    if(x.length === 0) {
+        classList.innerHTML = "<p>No classes found.</p>";
+    }else{
+        classList.innerHTML = x.map(populateCards).join("");
+    }
+    if (count){
+        count.textContent = `Showing ${x.length} of ${classes.length} classes`;
+    }
+    
+};
+
+function update(){
+    if (typeof classes === "undefined") return; // if classes is undefined, exit function
+    const shown = classes.filter(t =>
+    (activeCategory === "All" || t.category === activeCategory) &&
+    t.title.toLowerCase().includes(query)
+    );
+    renderClasses(shown);
+};
+
 if (classList && typeof classes !== "undefined") {
-    classList.innerHTML = classes.map(populateCards).join("");
-}
+    update();
+};
+
+if (filters){
+    const filterButtons = filters.querySelectorAll("button");
+    filterButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            activeCategory = button.dataset.category;
+            filterButtons.forEach(b => {
+                const isActive = b === button;
+                b.classList.toggle("is-active", isActive);
+                b.setAttribute("aria-pressed", isActive);
+            });
+            update();
+        });
+    });
+};
 
 // Save Counter
 
@@ -71,21 +115,21 @@ const savedButtons = document.querySelector("#savedCount");
 // classList has to be true for the event listener to work because the buttons are in the classList; if the program runs on a page without the buttons, it runs into a type error.
 if (savedButtons && saved !== null && classList) {
     classList.addEventListener("click", event => {
-        const button = event.target.closest(".save-btn"); // checks if element is a .save-btn (.save-btn is assigned in the populateCards function)
-        if (!button) return; // if not a .save-btn, exit function
+        const button = event.target.closest(".save-btn"); 
+        if (!button) return;
         
-        const classId = Number(button.dataset.id); // gets the id of the class from the button's data-id attribute
-        const isSaved = button.classList.toggle("is-saved"); // toggles the is-saved class on the button
+        const classId = Number(button.dataset.id); 
+        const isSaved = button.classList.toggle("is-saved"); 
 
-        button.textContent = isSaved ? "Saved" : "Save"; // changes the button text based on whether the class is saved or not
+        button.textContent = isSaved ? "Saved" : "Save"; 
 
         if (isSaved){
-            saved.push(classId); // adds the class id to the saved array if it is saved
+            saved.push(classId);
         } else {
-            saved.splice(saved.indexOf(classId), 1); // removes the class id from the saved array if it is unsaved
+            saved.splice(saved.indexOf(classId), 1); 
         }
         
-        savedButtons.textContent = saved.length; // updates the saved count in the navbar
+        savedButtons.textContent = saved.length;
 });
 }
 
