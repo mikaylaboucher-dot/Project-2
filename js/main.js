@@ -71,7 +71,7 @@ const filters = document.querySelector("#filterButtons");
 function renderClasses(x){
     if (!classList || typeof classes === "undefined") return;
     if(x.length === 0) {    
-        classList.innerHTML = "<p>No classes found.</p>";
+        classList.innerHTML = "<p>No Results.</p>";
     }else{
         classList.innerHTML = x.map(populateCards).join(""); 
     }
