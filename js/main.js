@@ -32,3 +32,27 @@ function populateCards(t) {
 
 const classList= document.querySelector("#classCards");
 classList.innerHTML = classes.map(populateCards).join("");
+
+// Save Counter
+
+const saved = [];
+const savedButtons = document.querySelector("#savedCount");
+
+classList.addEventListener("click", event => {
+    const button = event.target.closest(".save-btn"); // checks if element is a .save-btn (.save-btn is assigned in the populateCards function)
+    if (!button) return; // if not a .save-btn, exit function
+    
+    const classId = Number(button.dataset.id); // gets the id of the class from the button's data-id attribute
+    const isSaved = button.classList.toggle("is-saved"); // toggles the is-saved class on the button
+
+    button.textContent = isSaved ? "Saved" : "Save"; // changes the button text based on whether the class is saved or not
+
+    if (isSaved){
+        saved.push(classId); // adds the class id to the saved array if it is saved
+    } else {
+        saved.splice(saved.indexOf(classId), 1); // removes the class id from the saved array if it is unsaved
+    }
+    
+    savedButtons.textContent = saved.length; // updates the saved count in the navbar
+
+});
