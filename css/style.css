@@ -15,6 +15,11 @@
     --bs-primary-focus-ring: #a64270;
     --bs-primary-contrast: #ffffff;
 }
+
+/* Var() is used to insert the value of a CSS variable; instead of copying and pasting the same hex code in multiple places, 
+we can use var() to simply the process and make the file easier to read. This also allows us to change the value in the root to change all elements affected,
+rather than change each element individually*/
+/* Source : https://www.w3schools.com/css/css3_variables.asp */
 body {
     color: var(--color-cream);
 }
