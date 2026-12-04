@@ -65,9 +65,11 @@ label {
 }
 .event-stats div {
     padding: var(--space-md);
-    background-color: #3d2a35;
+    background-color: #a64270;
     border-radius: var(--radius);
+
 }
+
 .event-stats h3 {
     font-size: 1rem;
     margin-bottom: 0.25rem;
