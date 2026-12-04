@@ -1,9 +1,8 @@
-
 :root {
     --color-primary: #a64270;
     --color-primary-dark: #74304f;
     --color-light-pink: #f3c6d8;
-    --color-cream: #f4eee8;
+    /* --color-cream: #f4eee8; */
     --space-sm: 0.75rem;
     --space-md: 1.5rem;
     --space-lg: 3rem;
@@ -14,6 +13,14 @@
     --bs-primary-border: #a64270;
     --bs-primary-focus-ring: #a64270;
     --bs-primary-contrast: #ffffff;
+    /* data-theme allows us to change attributes based on if the user is in dark or light mode */
+    /* source: https://stackoverflow.com/questions/15241915/how-to-change-css-property-using-javascript*/
+    [data-theme ="dark"]{       
+        --text-color: #7B3F00;
+    }
+    [data-theme="light"]{
+        --text-color: #f4eee8;
+    }
 }
 
 /* Var() is used to insert the value of a CSS variable; instead of copying and pasting the same hex code in multiple places, 
@@ -21,7 +28,7 @@ we can use var() to simply the process and make the file easier to read. This al
 rather than change each element individually*/
 /* Source : https://www.w3schools.com/css/css3_variables.asp */
 body {
-    color: var(--color-cream);
+    color: var(--text-color);
 }
 h1,
 h2,
@@ -29,7 +36,7 @@ h3,
 p,
 li,
 label {
-    color: var(--color-cream);
+    color: var(--text-color);
 }
 .btn-solid.theme-primary {
     --bs-theme-bg: var(--color-primary);
@@ -111,5 +118,5 @@ label {
 
 #classCards img{
     width: 100%;
-    height: 300px;
+    height: 200px;
 }

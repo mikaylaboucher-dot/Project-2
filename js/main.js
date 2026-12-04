@@ -28,6 +28,13 @@ if (readMoreInfo && readMoreButton) {
 
 const darkModeButton = document.querySelector('#darkModeButton');   
 
+// This sets the entire browser on light mode when the page loads
+// window source (BOM): https://www.w3schools.com/js/js_window.asp
+// load source: https://www.w3schools.com/jsref/event_onload.asp  
+window.addEventListener("load", () => {
+    document.documentElement.setAttribute("data-bs-theme", "light");
+}); 
+
 darkModeButton.addEventListener('click', () => {                    
     const root = document.documentElement;                          
     const goDark = root.getAttribute("data-bs-theme") !== "dark";   
@@ -106,6 +113,8 @@ if (filters){
             filterButtons.forEach(b => {
                 const isActive = b === button;
                 b.classList.toggle("is-active", isActive);
+                b.classList.toggle("btn-solid", isActive);  // toggle btn-solid theme when isActive is true (button clicked)
+                b.classList.toggle("btn-subtle", !isActive);  // toggle btn-subtle theme when isActive is false (button not clicked)
                 b.setAttribute("aria-pressed", isActive);
             });
             update();
